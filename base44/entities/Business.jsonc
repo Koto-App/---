@@ -1,0 +1,118 @@
+{
+  "name": "Business",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "business_code": {
+      "type": "string",
+      "description": "ID \u0418\u041f"
+    },
+    "name": {
+      "type": "string",
+      "description": "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u0431\u0438\u0437\u043d\u0435\u0441\u0430"
+    },
+    "store_name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "monthly_income": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "review",
+        "changes",
+        "approved",
+        "rejected",
+        "suspended",
+        "closed"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "yellow",
+        "green",
+        "red",
+        "red",
+        "gray"
+      ]
+    },
+    "admin_comment": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "commission_rate": {
+      "type": "number"
+    },
+    "approved_at": {
+      "type": "date"
+    }
+  },
+  "required": [
+    "user_id",
+    "name",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

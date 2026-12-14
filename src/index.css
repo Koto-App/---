@@ -1,0 +1,342 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 24% 96.5%;
+    --foreground: 20 14% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 8%;
+    --primary: 355 64% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 28 20% 93%;
+    --secondary-foreground: 20 14% 12%;
+    --muted: 28 20% 93%;
+    --muted-foreground: 22 8% 44%;
+    --accent: 26 24% 91%;
+    --accent-foreground: 20 14% 12%;
+    --destructive: 356 62% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 26 16% 87%;
+    --input: 26 16% 86%;
+    --ring: 355 64% 44%;
+    --brand: 355 64% 39%;
+    --brand-deep: 355 60% 24%;
+    --brand-foreground: 0 0% 100%;
+    --brand-soft: 356 56% 94%;
+    --gold: 38 54% 52%;
+    --success: 154 46% 32%;
+    --radius: 1.15rem;
+    --chart-1: 355 64% 44%;
+    --chart-2: 158 38% 36%;
+    --chart-3: 22 12% 20%;
+    --chart-4: 38 54% 60%;
+    --chart-5: 214 24% 52%;
+    --font-heading: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 30 26% 97%;
+    --sidebar-foreground: 20 14% 16%;
+    --sidebar-primary: 355 64% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 26 22% 93%;
+    --sidebar-accent-foreground: 20 14% 12%;
+    --sidebar-border: 26 16% 88%;
+    --sidebar-ring: 355 64% 44%;
+  }
+
+  .dark {
+    --background: 20 10% 6%;
+    --foreground: 30 18% 95%;
+    --card: 20 8% 9.5%;
+    --card-foreground: 30 18% 95%;
+    --popover: 20 8% 9.5%;
+    --popover-foreground: 30 18% 95%;
+    --primary: 356 68% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 20 6% 14%;
+    --secondary-foreground: 30 18% 95%;
+    --muted: 20 6% 14%;
+    --muted-foreground: 28 8% 62%;
+    --accent: 20 6% 16%;
+    --accent-foreground: 30 18% 95%;
+    --destructive: 356 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 20 6% 18%;
+    --input: 20 6% 18%;
+    --ring: 356 68% 52%;
+    --brand: 356 68% 54%;
+    --brand-deep: 355 62% 30%;
+    --brand-foreground: 0 0% 100%;
+    --brand-soft: 356 34% 16%;
+    --gold: 38 58% 62%;
+    --success: 152 44% 50%;
+    --chart-1: 356 68% 56%;
+    --chart-2: 158 40% 50%;
+    --chart-3: 30 18% 88%;
+    --chart-4: 38 50% 58%;
+    --chart-5: 214 26% 62%;
+    --sidebar-background: 20 9% 8%;
+    --sidebar-foreground: 30 14% 88%;
+    --sidebar-primary: 356 68% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 20 6% 15%;
+    --sidebar-accent-foreground: 30 18% 95%;
+    --sidebar-border: 20 6% 17%;
+    --sidebar-ring: 356 68% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "ss01" on, "cv11" on;
+    background-image: radial-gradient(120% 90% at 8% -10%, hsl(var(--brand) / 0.07), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: hsl(var(--brand) / 0.2);
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .kb-panel {
+    @apply rounded-[calc(var(--radius)+8px)] border border-border bg-card;
+    box-shadow: 0 1px 2px hsl(var(--foreground) / 0.04), 0 18px 40px -32px hsl(var(--foreground) / 0.4);
+  }
+
+  .kb-glass {
+    background: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(24px) saturate(1.6);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    @apply border border-border/70;
+  }
+
+  .kb-num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+
+  .kb-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground;
+  }
+
+  .kb-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  /* Главная карточка баланса: глубокий градиент КотоБанка */
+  .kb-hero {
+    position: relative;
+    overflow: hidden;
+    color: hsl(var(--brand-foreground));
+    background:
+      radial-gradient(120% 130% at 88% -20%, hsl(var(--brand) / 0.85), transparent 62%),
+      linear-gradient(145deg, hsl(var(--brand-deep)), hsl(20 40% 12%));
+    box-shadow: 0 28px 60px -34px hsl(var(--brand) / 0.85);
+  }
+
+  .kb-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(hsl(0 0% 100% / 0.14) 1px, transparent 1px);
+    background-size: 18px 18px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .kb-tile {
+    @apply rounded-2xl border border-border bg-card;
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.28s ease,
+      box-shadow 0.28s ease;
+  }
+
+  .kb-tile:hover {
+    transform: translateY(-3px);
+    border-color: hsl(var(--brand) / 0.35);
+    box-shadow: 0 22px 40px -30px hsl(var(--brand) / 0.7);
+  }
+
+  .kb-tap {
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .kb-tap:active {
+    transform: scale(0.97);
+  }
+}
+
+@layer utilities {
+  .kb-fade-up {
+    animation: kb-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes kb-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .kb-stagger > * {
+    animation: kb-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .kb-stagger > *:nth-child(1) { animation-delay: 0.02s; }
+  .kb-stagger > *:nth-child(2) { animation-delay: 0.07s; }
+  .kb-stagger > *:nth-child(3) { animation-delay: 0.12s; }
+  .kb-stagger > *:nth-child(4) { animation-delay: 0.17s; }
+  .kb-stagger > *:nth-child(5) { animation-delay: 0.22s; }
+  .kb-stagger > *:nth-child(6) { animation-delay: 0.27s; }
+  .kb-stagger > *:nth-child(7) { animation-delay: 0.32s; }
+  .kb-stagger > *:nth-child(8) { animation-delay: 0.37s; }
+
+  .kb-pulse-ring {
+    animation: kb-pulse-ring 2.4s ease-out infinite;
+  }
+
+  @keyframes kb-pulse-ring {
+    0% {
+      transform: scale(0.82);
+      opacity: 0.65;
+    }
+    70% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .kb-radar {
+    animation: kb-radar 2.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+
+  @keyframes kb-radar {
+    0% {
+      transform: scale(0.35);
+      opacity: 0.75;
+    }
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  .kb-float {
+    animation: kb-float 5.5s ease-in-out infinite;
+  }
+
+  @keyframes kb-float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(-1.2deg);
+    }
+  }
+
+  .kb-shimmer {
+    background: linear-gradient(100deg, transparent 20%, hsl(var(--brand) / 0.22) 50%, transparent 80%);
+    background-size: 220% 100%;
+    animation: kb-shimmer 1.6s linear infinite;
+  }
+
+  @keyframes kb-shimmer {
+    from {
+      background-position: 140% 0;
+    }
+    to {
+      background-position: -40% 0;
+    }
+  }
+
+  .kb-success-burst {
+    animation: kb-success-burst 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes kb-success-burst {
+    0% {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .kb-scanline {
+    animation: kb-scanline 2.2s ease-in-out infinite;
+  }
+
+  @keyframes kb-scanline {
+    0%,
+    100% {
+      top: 6%;
+      opacity: 0.2;
+    }
+    50% {
+      top: 92%;
+      opacity: 0.9;
+    }
+  }
+
+  .kb-fade-in {
+    animation: kb-fade-in 0.4s ease both;
+  }
+
+  @keyframes kb-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kb-fade-up,
+    .kb-stagger > *,
+    .kb-pulse-ring,
+    .kb-radar,
+    .kb-float,
+    .kb-shimmer,
+    .kb-scanline,
+    .kb-success-burst {
+      animation: none !important;
+    }
+  }
+}

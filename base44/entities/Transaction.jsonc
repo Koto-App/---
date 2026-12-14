@@ -1,0 +1,157 @@
+{
+  "name": "Transaction",
+  "type": "object",
+  "properties": {
+    "reference": {
+      "type": "string",
+      "description": "\u0423\u043d\u0438\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u0438"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "transfer",
+        "payment",
+        "kpay",
+        "qr",
+        "credit",
+        "deposit",
+        "commission",
+        "withdrawal",
+        "adjustment",
+        "income"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "green",
+        "pink",
+        "gray",
+        "red",
+        "yellow",
+        "blue",
+        "green"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "pending",
+        "rejected",
+        "cancelled",
+        "review"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red",
+        "gray",
+        "blue"
+      ]
+    },
+    "amount": {
+      "type": "number"
+    },
+    "commission": {
+      "type": "number"
+    },
+    "net_amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "comment": {
+      "type": "string"
+    },
+    "from_user_id": {
+      "type": "string"
+    },
+    "from_user_name": {
+      "type": "string"
+    },
+    "from_account_id": {
+      "type": "string"
+    },
+    "to_user_id": {
+      "type": "string"
+    },
+    "to_user_name": {
+      "type": "string"
+    },
+    "to_account_id": {
+      "type": "string"
+    },
+    "card_id": {
+      "type": "string"
+    },
+    "business_id": {
+      "type": "string"
+    },
+    "terminal_id": {
+      "type": "string"
+    },
+    "terminal_payment_id": {
+      "type": "string"
+    },
+    "credit_id": {
+      "type": "string"
+    },
+    "deposit_id": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "requisite": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "status",
+    "amount"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.from_user_id": "{{user.id}}"
+        },
+        {
+          "data.to_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
